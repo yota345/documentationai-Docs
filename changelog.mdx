@@ -1,0 +1,135 @@
+---
+title: Changelog
+description: Review the version history of Jitera, including recent updates, new features, and improvements to the AI platform.
+---
+
+## Release History
+
+Stay updated with the latest enhancements to Jitera. You review changes here to understand new AI capabilities for generating system design documents, bug fixes, and upgrade paths. Each release includes detailed notes on features, improvements, and any breaking changes.
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for generating interactive Mermaid diagrams from codebases, enabling visual system architecture docs.
+- Introduced self-hosting dashboard at `https://dashboard.example.com` with local AI model deployment.
+
+## Improvements
+
+- Enhanced code analysis to detect 20% more security vulnerabilities in legacy codebases.
+- Optimized documentation generation speed by 40% for large repositories.
+
+## Bug Fixes
+
+- Fixed parsing errors for TypeScript union types in design document output.
+- Resolved webhook failures during async document exports.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New AI assistant endpoint for contextual queries: `POST https://api.example.com/v1/assistant/query`.
+- Export docs to Markdown, PDF, and Confluence formats directly from the platform.
+
+## Bug Fixes
+
+- Corrected token refresh issues in self-hosted mode.
+- Patched edge cases in multi-language code scanning (Java, Go support).
+
+## Deprecations
+
+- Legacy `/v1/docs/generate` endpoint deprecated; migrate to `/v2/docs/create`.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated config schema; `apiKey` renamed to `jiteraToken`.
+
+## New Features
+
+- Initial self-hosting support with Docker Compose.
+- Basic codebase-to-design-doc generation.
+
+## Improvements
+
+- Added rate limiting to prevent abuse in API calls.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Jitera safely. Always back up your configuration before proceeding.
+
+<Steps>
+  <Step title="Backup Config" icon="database">
+
+  Export your current settings:
+
+  ````bash
+  docker cp jitera-container:/app/config.json ./backup-config.json
+  ````
+
+  </Step>
+  <Step title="Pull Latest Image" icon="download">
+
+  <CodeGroup tabs="Docker,CLI">
+  ````bash
+  docker pull jitera/platform:v1.3.0
+  ````
+  ````bash
+  jitera-cli upgrade v1.3.0
+  ````
+  </CodeGroup>
+
+  </Step>
+  <Step title="Restart Service" icon="play">
+
+  Apply the new version:
+
+  ````bash
+  docker-compose down && docker-compose up -d
+  ````
+
+  Verify at `https://dashboard.example.com/health`.
+
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+
+**Deprecation Notice**: The `apiKey` field is now `jiteraToken`. Update your config:
+
+```json
+{
+  "jiteraToken": "YOUR_JITERA_TOKEN"
+}
+```
+
+Failure to migrate causes auth failures in v1.3.0+.
+
+</Callout>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with the latest version.
+  </Card>
+  <Card title="Self-Hosting" icon="server" href="/self-hosting">
+    Deploy on your infrastructure.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api">
+    Full endpoint documentation.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+
+Check the [release notes on GitHub](https://github.com/jitera/releases) for full diffs and migration scripts.
+
+</Callout>

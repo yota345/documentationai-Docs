@@ -1,0 +1,30 @@
+---
+title: Self-Hosting Jitera Platform
+description: Guide to set up Jitera on your own server for enhanced security.
+---
+
+## Overview
+
+Host Jitera privately for more control over your data and security.
+
+## Setup Steps
+
+<Steps>
+  <Step title="Clone server repo">
+    ````bash
+    git clone https://github.com/jitera-platform/server.git
+    cd server
+    ````
+  </Step>
+  <Step title="Configure environment">
+    Copy `.env.example` to `.env` and edit your database, AI provider info, etc.
+  </Step>
+  <Step title="Start Jitera server">
+    ````bash
+    docker-compose up -d
+    ````
+  </Step>
+  <Step title="Access dashboard">
+    Open `http://localhost:3000` and finish setup in your browser.
+  </Step>
+</Steps>

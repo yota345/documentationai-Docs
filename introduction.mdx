@@ -1,0 +1,131 @@
+---
+title: Introduction to Jitera
+description: Discover Jitera, an AI-driven platform that automates system design documents and generates technical documentation from codebases, enhancing efficiency and security.
+---
+
+## Overview
+
+Jitera automates the creation of system design documents and technical documentation using AI-driven intelligent agents. You upload your codebase, and Jitera generates comprehensive docs, diagrams, and context in minutes. With self-hosting options, you maintain full control over your data and security.
+
+<Callout kind="info">
+  Jitera saves developers hours on manual documentation while ensuring accuracy and completeness.
+</Callout>
+
+## Key Features
+
+Jitera stands out with powerful AI automation tailored for technical teams.
+
+<Columns cols={3}>
+  <Card title="AI Documentation Generation" icon="zap" href="#ai-automation">
+    Analyze your codebase and produce Markdown, diagrams, and API specs automatically.
+  </Card>
+  <Card title="Self-Hosting" icon="shield" href="#self-hosting">
+    Deploy on your infrastructure for data privacy and compliance.
+  </Card>
+  <Card title="Intelligent Agents" icon="bot" href="#agents">
+    Custom agents handle complex tasks like architecture diagrams and security audits.
+  </Card>
+</Columns>
+
+## AI Automation for Documentation
+
+Jitera uses advanced AI to scan your repositories and create structured documentation. You provide a GitHub URL or local code, and it outputs MDX pages, Mermaid diagrams, and more.
+
+```mermaid
+graph TD
+    A[Your Codebase] --> B[Jitera AI Agent]
+    B --> C[System Design Doc]
+    B --> D[API Reference]
+    B --> E[Architecture Diagram]
+    C --> F[Deploy & Share]
+```
+
+<Callout kind="tip">
+  Start with public repos for instant results, then scale to private ones with `{YOUR_API_KEY}`.
+</Callout>
+
+## Self-Hosting Capabilities
+
+Run Jitera on-premises or in your VPC. Download the Docker image and configure with your LLM provider.
+
+<Tabs>
+  <Tab title="Docker" icon="package">
+    ```bash
+    docker run -p 3000:3000 \
+      -e JITERA_API_KEY={YOUR_API_KEY} \
+      jitera/self-hosted:latest
+    ```
+  </Tab>
+  <Tab title="Kubernetes" icon="server">
+    ```yaml
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: jitera
+    spec:
+      replicas: 3
+      template:
+        spec:
+          containers:
+          - name: jitera
+            image: jitera/self-hosted:latest
+            env:
+            - name: JITERA_API_KEY
+              value: "{YOUR_API_KEY}"
+    ```
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get started in under 5 minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create an account at https://dashboard.example.com/signup.
+  </Step>
+  <Step title="Connect Repo" icon="git-branch">
+    Authorize your GitHub account and select a repository.
+  </Step>
+  <Step title="Generate Docs" icon="file-text">
+    Click "Analyze" and review the AI-generated documentation.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const Jitera = require('jitera-sdk');
+
+  const client = new Jitera({ apiKey: '{YOUR_API_KEY}' });
+  const docs = await client.generateDocs({
+    repoUrl: 'https://github.com/your-org/your-repo'
+  });
+  console.log(docs);
+  ```
+  ```python
+  from jitera import Jitera
+
+  client = Jitera(api_key='{YOUR_API_KEY}')
+  docs = client.generate_docs(repo_url='https://github.com/your-org/your-repo')
+  print(docs)
+  ```
+</CodeGroup>
+
+## Navigation Guide
+
+Explore more with these guides.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up Jitera and generate your first document.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API keys and self-hosted auth.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize agents and output formats.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>

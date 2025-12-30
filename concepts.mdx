@@ -1,0 +1,138 @@
+---
+title: Core Concepts of Jitera
+description: Explore the foundational principles of Jitera's intelligent agents, automation processes, and how they transform code into comprehensive documentation.
+---
+
+## Overview
+
+Jitera revolutionizes software documentation by using AI agents to automate system design creation and context extraction from your existing codebases. You gain comprehensive technical documents without manual effort, while self-hosting options ensure data security. These core concepts explain how Jitera's platform works, from agent roles to secure processing flows.
+
+<Columns cols={3}>
+  <Card title="AI Agents" icon="bot" href="#ai-agents">
+    Intelligent agents analyze code and generate insights.
+  </Card>
+  <Card title="Automation Process" icon="zap" href="#automation-process">
+    End-to-end workflow from code input to design output.
+  </Card>
+  <Card title="Security" icon="shield" href="#security">
+    Self-hosted processing keeps your data private.
+  </Card>
+</Columns>
+
+## AI Agents and Their Roles
+
+Jitera's AI agents handle specialized tasks in the documentation pipeline. You interact with them through the platform dashboard at `https://dashboard.example.com`.
+
+<Tabs>
+  <Tab title="Analyzer Agent" icon="search">
+    Scans your codebase for structures, dependencies, and patterns.
+
+    ```javascript
+    // Example: Agent detects Express routes
+    app.get('/users', async (req, res) => {
+      const users = await User.findAll();
+      res.json(users);
+    });
+    ```
+  </Tab>
+  <Tab title="Designer Agent" icon="file-text">
+    Generates UML diagrams and architecture docs from analysis.
+
+    <Callout kind="tip">
+      Designer agents support Mermaid, PlantUML, and custom formats.
+    </Callout>
+  </Tab>
+  <Tab title="Extractor Agent" icon="database">
+    Pulls context like API endpoints and database schemas.
+  </Tab>
+</Tabs>
+
+## System Design Automation Process
+
+Follow this streamlined process to transform code into documentation.
+
+<Steps>
+  <Step title="Upload Codebase" icon="upload">
+    Push your repository to Jitera via Git integration or ZIP upload.
+  </Step>
+  <Step title="Agent Analysis" icon="bot">
+    AI agents parse files and extract metadata.
+  </Step>
+  <Step title="Generate Documents" icon="file-text">
+    Output includes system designs, API specs, and flowcharts.
+  </Step>
+  <Step title="Review and Export" icon="download">
+    Edit in the dashboard and export to PDF or Markdown.
+  </Step>
+</Steps>
+
+## Context Extraction from Code
+
+Jitera extracts precise context using language-specific parsers. View examples across languages.
+
+<CodeGroup tabs="JavaScript,Python,Java">
+  ```javascript
+  // Express API endpoint with schema extraction
+  const express = require('express');
+  const app = express();
+
+  app.post('/api/users', validateUserSchema, async (req, res) => {
+    const user = await User.create(req.body);
+    res.status(201).json(user);
+  });
+  ```
+  ```python
+  # Flask route with OpenAPI context
+  from flask import Flask, request, jsonify
+
+  app = Flask(__name__)
+
+  @app.route('/api/users', methods=['POST'])
+  def create_user():
+      user_data = request.json
+      user = User(**user_data)
+      db.session.add(user)
+      db.session.commit()
+      return jsonify(user), 201
+  ```
+  ```java
+  // Spring Boot controller
+  @RestController
+  @RequestMapping("/api/users")
+  public class UserController {
+      @PostMapping
+      public ResponseEntity<User> createUser(@RequestBody User user) {
+          User saved = userService.save(user);
+          return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+      }
+  }
+  ```
+</CodeGroup>
+
+## Architecture and Data Flow
+
+Jitera's architecture ensures efficient, secure processing.
+
+```mermaid
+graph TD
+    A[Your Codebase] --> B[API Gateway]
+    B --> C[Analyzer Agent]
+    C --> D[Designer Agent]
+    D --> E[Document Generator]
+    E --> F[Dashboard Output]
+    G[Self-Hosted Option] -.-> B
+```
+
+<Expandable title="Advanced Data Flow Details" default-open="false">
+  In self-hosted mode, you deploy agents on your infrastructure using Docker. Data never leaves your network.
+</Expandable>
+
+## Security in AI Processing
+
+<Callout kind="alert">
+  Always use self-hosting for sensitive codebases to prevent data exposure.
+</Callout>
+
+Jitera prioritizes security with end-to-end encryption and optional on-premises deployment. Configure via `<ParamField path="api_key" param-type="string" required="true">Your API key for authentication.</ParamField>` in requests to `https://api.example.com/v1/analyze`.
+
+Next, explore the [quickstart](/quickstart) to generate your first document.

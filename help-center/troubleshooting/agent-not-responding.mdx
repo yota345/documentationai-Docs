@@ -1,0 +1,30 @@
+---
+title: Jitera AI Agent Not Responding
+description: How to fix when the Jitera assistant isn't replying.
+---
+
+## Symptoms
+
+- No response from AI agent
+- Loading spinner never completes
+
+## Causes
+
+- Network issues
+- Incorrect API key or server misconfigured
+
+## Solution
+
+<Steps>
+  <Step title="Check network access">
+    ````bash
+    curl -I https://app.jitera.com/health
+    ````
+  </Step>
+  <Step title="Verify API key and endpoint">
+    Ensure your API key is valid and endpoint URL is correct in your settings.
+  </Step>
+  <Step title="Restart Jitera agent">
+    Use your platform tools to restart the service (e.g., Docker or systemctl).
+  </Step>
+</Steps>

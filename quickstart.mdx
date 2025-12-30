@@ -1,0 +1,146 @@
+---
+title: Getting Started with Jitera
+description: Quickly set up Jitera, upload your codebase, and generate your first technical document to experience the AI assistant in action.
+---
+
+## Prerequisites
+
+Before starting, ensure you have the following:
+
+<Callout kind="info">
+
+- Docker installed (for self-hosting)
+- Node.js `{>=18}` (optional for CLI tools)
+- A GitHub or GitLab account for codebase access
+- Basic command-line familiarity
+
+</Callout>
+
+## Create Your Account
+
+Sign up at [https://app.jitera.com](https://app.jitera.com) to access the dashboard.
+
+<Steps>
+  <Step title="Register" icon="user-plus">
+    Navigate to the registration page and enter your email, name, and password. Verify your email via the confirmation link.
+  </Step>
+  <Step title="Login" icon="log-in">
+    Return to the dashboard and sign in. You'll land on the projects overview.
+  </Step>
+  <Step title="Create Project" icon="plus">
+    Click "New Project", name it `my-first-docs`, and select your team or personal workspace.
+  </Step>
+</Steps>
+
+## Self-Hosting Installation
+
+For production or secure environments, self-host Jitera using Docker. Choose your preferred method below.
+
+<Tabs>
+  <Tab title="Docker Compose" icon="docker">
+    Create a `docker-compose.yml` file in your project directory.
+
+    ````yaml
+    version: '3.8'
+    services:
+      jitera:
+        image: jitera/ai-docs:latest
+        ports:
+          - "3000:3000"
+        environment:
+          - JITERA_API_KEY=your-api-key-here
+          - DATABASE_URL=postgres://user:pass@localhost:5432/jitera
+        volumes:
+          - ./codebases:/app/codebases
+    ````
+
+    Run the stack:
+
+    ````bash
+    docker-compose up -d
+    ````
+
+    Access at `http://localhost:3000`.
+  </Tab>
+  <Tab title="CLI (npm)" icon="package">
+    Install the Jitera CLI globally.
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install -g @jitera/cli
+    ````
+    ````bash
+    yarn global add @jitera/cli
+    ````
+    </CodeGroup>
+
+    Initialize and start:
+
+    ````bash
+    jitera init
+    jitera start --port 3000
+    ````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Self-hosting ensures data privacy. Use environment variables for secrets like `JITERA_API_KEY`.
+</Callout>
+
+## Upload Your Codebase and Generate Docs
+
+Now, upload an existing codebase and let the AI generate system design documents.
+
+<Steps>
+  <Step title="Prepare Codebase" icon="folder">
+    Clone or prepare your repo locally, e.g.:
+
+    ````bash
+    git clone https://github.com/your-org/my-app.git
+    cd my-app
+    ````
+  </Step>
+  <Step title="Upload" icon="upload">
+    In the dashboard (`http://localhost:3000` or cloud), go to your project > "Upload Codebase". Drag your repo folder or paste the Git URL.
+  </Step>
+  <Step title="Run AI Generation" icon="zap">
+    Select "Generate System Design". Choose options like architecture diagram and API specs. Click "Generate".
+
+    Wait `{<5 minutes}` for the AI to analyze and produce docs.
+  </Step>
+  <Step title="Review Output" icon="file-text">
+    Download PDF or view interactive MDX/HTML docs. Edit and regenerate as needed.
+  </Step>
+</Steps>
+
+## Basic Workflow Overview
+
+Jitera's core loop:
+
+```mermaid
+graph LR
+    A[Upload Codebase] --> B[AI Analyzes Context]
+    B --> C[Generate Docs]
+    C --> D[Review & Edit]
+    D --> E[Export or Deploy]
+```
+
+## Next Steps
+
+Explore more with these guides:
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API integrations.
+  </Card>
+  <Card title="Advanced Config" icon="settings" href="/configuration">
+    Customize AI models and outputs.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Automate via REST endpoints.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  You've generated your first docs! Check [changelog](/changelog) for updates.
+</Callout>
